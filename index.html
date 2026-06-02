@@ -1,244 +1,10 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Academic Portfolio | Computer Science Educator</title>
-    <style>
-        /* --- Design System & Variables --- */
-        :root {
-            --bg-color: #f8f9fa;
-            --surface-color: #ffffff;
-            --text-primary: #212529;
-            --text-secondary: #495057;
-            --accent-color: #0056b3; /* Academic Blue */
-            --accent-hover: #004085;
-            --border-color: #e9ecef;
-            --max-width: 900px;
-            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        }
-
-        /* --- Reset & Base Styles --- */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: var(--font-stack);
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            line-height: 1.7;
-            padding: 0 1.5rem;
-        }
-
-        /* --- Layout Container --- */
-        .container {
-            max-width: var(--max-width);
-            margin: 0 auto;
-        }
-
-        /* --- Navigation --- */
-        header {
-            position: sticky;
-            top: 0;
-            background-color: rgba(248, 249, 250, 0.95);
-            backdrop-filter: blur(5px);
-            border-bottom: 1px solid var(--border-color);
-            z-index: 100;
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.2rem 0;
-        }
-
-        .logo {
-            font-weight: 700;
-            font-size: 1.1rem;
-            letter-spacing: -0.5px;
-        }
-
-        .logo a {
-            color: var(--text-primary);
-            text-decoration: none;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 1.5rem;
-        }
-
-        nav a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
-
-        nav a:hover {
-            color: var(--accent-color);
-        }
-
-        /* --- Sections Shared --- */
-        section {
-            padding: 5rem 0;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        section:last-of-type {
-            border-bottom: none;
-        }
-
-        h2 {
-            font-size: 1.75rem;
-            font-weight: 600;
-            margin-bottom: 2rem;
-            letter-spacing: -0.5px;
-            position: relative;
-        }
-
-        /* --- Hero Section --- */
-        #hero {
-            padding: 7rem 0 5rem 0;
-        }
-
-        .hero-title {
-            font-size: 3rem;
-            font-weight: 800;
-            line-height: 1.15;
-            margin-bottom: 1rem;
-            letter-spacing: -1px;
-        }
-
-        .hero-subtitle {
-            font-size: 1.4rem;
-            color: var(--text-secondary);
-            font-weight: 400;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero-tagline {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            max-width: 650px;
-            margin-bottom: 2rem;
-        }
-
-        /* --- Grid & Card Layouts --- */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .card {
-            background-color: var(--surface-color);
-            padding: 1.5rem;
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        }
-
-        .card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        .card p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        /* --- Skills Tag Cloud --- */
-        .skills-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        .skill-tag {
-            background-color: var(--surface-color);
-            color: var(--text-secondary);
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            border: 1px solid var(--border-color);
-        }
-
-        /* --- Buttons & Links --- */
-        .btn {
-            display: inline-block;
-            background-color: var(--text-primary);
-            color: var(--surface-color);
-            padding: 0.6rem 1.2rem;
-            border-radius: 4px;
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: background-color 0.2s ease;
-        }
-
-        .btn:hover {
-            background-color: var(--accent-color);
-        }
-
-        .text-link {
-            color: var(--accent-color);
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .text-link:hover {
-            text-decoration: underline;
-        }
-
-        /* --- Footer --- */
-        footer {
-            padding: 3rem 0;
-            text-align: center;
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            border-top: 1px solid var(--border-color);
-        }
-
-        /* --- Responsive Adjustments --- */
-        @media (max-width: 768px) {
-            .nav-container {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            #hero {
-                padding: 4rem 0 3rem 0;
-            }
-            .hero-title {
-                font-size: 2.2rem;
-            }
-            .hero-subtitle {
-                font-size: 1.2rem;
-            }
-            section {
-                padding: 3.5rem 0;
-            }
-        }
-    </style>
+    <title>Martina Battisti |Computer Science Professor</title>
+    <link rel="stylesheet" href="stile.css">
 </head>
 <body>
 
@@ -246,7 +12,7 @@
     <header>
         <div class="container nav-container">
             <div class="logo">
-                <a href="#">Alex Dossena</a>
+                <a href="#">Martina Battisti</a>
             </div>
             <nav>
                 <ul>
@@ -264,10 +30,12 @@
         
         <!-- Hero Section -->
         <section id="hero">
-            <h1 class="hero-title">Alex Dossena</h1>
-            <div class="hero-subtitle">Computer Science Teacher & Educator</div>
+            <h1 class="hero-title">Martina Battisti</h1>
+            <div class="hero-subtitle">Computer Science Professor</div>
             <p class="hero-tagline">
-                Bridging academic theory and modern software engineering principles. Committed to cultivating the next generation of computing professionals through rigorous, hands-on instruction.
+                Bridging academic theory and modern software engineering principles. 
+                Committed to cultivating the next generation of computing professionals 
+                through rigorous, hands-on instruction.
             </p>
             <a href="#contact" class="btn">Get in touch</a>
         </section>
@@ -276,10 +44,16 @@
         <section id="about">
             <h2>About Me</h2>
             <p style="margin-bottom: 1.5rem;">
-                I hold a <strong>Master’s degree in Computer Science from the University of Trento (UNITN)</strong>, where I specialized in software systems and pedagogical methodologies for technical education. My academic background combines rigorous mathematical foundations with contemporary industry frameworks.
+                I hold a <strong>Master’s degree in Computer Science from the University of Trento 
+                    (UNITN)</strong>, where I specialized in software systems and pedagogical 
+                    methodologies for technical education. My academic background combines 
+                    rigorous mathematical foundations with contemporary industry frameworks.
             </p>
             <p>
-                As an educator, my focus centers on making abstract concepts tangible. I structure my curricula around core software engineering principles, ensuring students do not merely learn syntax, but develop strong algorithmic thinking, systemic design approaches, and clean coding methodologies.
+                As an educator, my focus centers on making abstract concepts tangible. 
+                I structure my curricula around core software engineering principles, 
+                ensuring students do not merely learn syntax, but develop strong algorithmic 
+                thinking, systemic design approaches, and clean coding methodologies.
             </p>
         </section>
 
@@ -289,19 +63,23 @@
             <div class="grid">
                 <div class="card">
                     <h3>Programming Foundations</h3>
-                    <p>Introduction to procedural and object-oriented programming paradigms, with an emphasis on readable, maintainable syntax design.</p>
+                    <p>Introduction to procedural and object-oriented programming paradigms, 
+                        with an emphasis on readable, maintainable syntax design.</p>
                 </div>
                 <div class="card">
                     <h3>Algorithms & Data Structures</h3>
-                    <p>Core algorithmic concepts including computational complexity (Big O), sorting, searching, trees, and graph analysis.</p>
+                    <p>Core algorithmic concepts including computational complexity (Big O), 
+                        sorting, searching, trees, and graph analysis.</p>
                 </div>
                 <div class="card">
                     <h3>Database Systems</h3>
-                    <p>Relational database theory, SQL query optimization, data normalization, and introductions to non-relational storage models.</p>
+                    <p>Relational database theory, SQL query optimization, data normalization, 
+                        and introductions to non-relational storage models.</p>
                 </div>
                 <div class="card">
                     <h3>Software Engineering</h3>
-                    <p>Architectural design patterns, clean code methodologies, Agile processes, testing pipelines, and lifecycle management.</p>
+                    <p>Architectural design patterns, clean code methodologies, Agile processes, 
+                        testing pipelines, and lifecycle management.</p>
                 </div>
             </div>
         </section>
@@ -311,15 +89,19 @@
             <h2>Technical Skills</h2>
             <div class="skills-list">
                 <span class="skill-tag">Python</span>
+                <span class="skill-tag">C++</span>
+                <span class="skill-tag">C</span>
+                <span class="skill-tag">C#</span>
+                <span class="skill-tag">PHP</span>
                 <span class="skill-tag">Java</span>
-                <span class="skill-tag">JavaScript (ES6+)</span>
+                <span class="skill-tag">JavaScript</span>
                 <span class="skill-tag">Node.js</span>
                 <span class="skill-tag">SQL / PostgreSQL</span>
                 <span class="skill-tag">Git & GitHub Workflow</span>
                 <span class="skill-tag">Linux / Bash</span>
-                <span class="skill-tag">Object-Oriented Design</span>
                 <span class="skill-tag">Data Structures</span>
-                <span class="skill-tag">Curriculum Development</span>
+                <span class="skill-tag">Algorithmic Complexity</span>
+
             </div>
         </section>
 
@@ -327,20 +109,27 @@
         <section id="projects">
             <h2>Academic & Open Source Projects</h2>
             <p style="margin-bottom: 1.5rem;">
-                I regularly develop open-source educational tools, sandbox repositories, and curriculum reference implementations to support my lecture modules.
+                I regularly develop open-source educational tools, 
+                sandbox repositories, and curriculum reference implementations 
+                to support my lecture modules.
             </p>
             <div class="grid">
                 <div class="card">
                     <h3>Educational DSA Visualizer</h3>
-                    <p>An interactive, web-based tool built to help students visualize sorting algorithms and graph traversals step-by-step.</p>
+                    <p>An interactive, web-based tool built to help students visualize 
+                        sorting algorithms and graph traversals step-by-step.</p>
                 </div>
                 <div class="card">
                     <h3>UNITN Reference Syllabus Code</h3>
-                    <p>A curated repository containing canonical implementations of standard design patterns and code structures for classroom demonstrations.</p>
+                    <p>A curated repository containing canonical 
+                        implementations of standard design patterns and code structures 
+                        for classroom demonstrations.</p>
                 </div>
             </div>
             <div style="margin-top: 2rem;">
-                <p>Explore all repositories, lesson materials, and lecture scripts on my <a href="https://github.com" target="_blank" class="text-link">GitHub Profile</a>.</p>
+                <p>Explore all repositories, lesson materials, 
+                    and lecture scripts on my 
+                    <a href="https://github.com" target="_blank" class="text-link">GitHub Profile</a>.</p>
             </div>
         </section>
 
@@ -348,12 +137,12 @@
         <section id="contact">
             <h2>Contact</h2>
             <p style="margin-bottom: 1.5rem;">
-                For academic inquiries, collaboration opportunities, or curriculum consultation, feel free to reach out via any of the channels below.
+                For academic inquiries, collaboration opportunities, or curriculum consultation, 
+                feel free to reach out via any of the channels below.
             </p>
             <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;">
-                <li><strong>Email:</strong> <a href="mailto:your.email@example.com" class="text-link">alex.dossena@example.com</a></li>
-                <li><strong>GitHub:</strong> <a href="https://github.com" target="_blank" class="text-link">github.com/alexdossena</a></li>
-                <li><strong>LinkedIn:</strong> <a href="https://linkedin.com" target="_blank" class="text-link">linkedin.com/in/alexdossena</a></li>
+                <li><strong>Email:</strong> <a href="mailto:martina.battisti-1@unitn.it" class="text-link">martina.battisti-1@unitn.it</a></li>
+                <li><strong>GitHub:</strong> <a href="https://github.com/martina-battisti" target="_blank" class="text-link">github.com/martina-battisti</a></li>
             </ul>
         </section>
 
@@ -368,5 +157,3 @@
 
 </body>
 </html>
-
-```
